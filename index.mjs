@@ -123,12 +123,25 @@ app.get("/quote/delete", async function (req, res) {
 
 // list quotes
 app.get("/quotes", async function (req, res) {
-    let sql = `SELECT q.quoteId, q.quote, a.firstName, a.lastName
+    let sql = `SELECT q.quoteId, q.quote, q.category, q.likes,
+                      a.authorId, a.firstName, a.lastName
                FROM q_quotes q
                JOIN q_authors a ON q.authorId = a.authorId
-               ORDER BY q.quoteId`;
+               ORDER BY a.lastName, a.firstName, q.quoteId`;
     const [rows] = await pool.query(sql);
-    res.render("quoteList", { "quotes": rows });
+
+    // group the rows by author
+    let groups = [];
+    for (let r of rows) {
+        let g = groups.find(g => g.authorId == r.authorId);
+        if (!g) {
+            g = { authorId: r.authorId, name: r.firstName + " " + r.lastName, quotes: [] };
+            groups.push(g);
+        }
+        g.quotes.push(r);
+    }
+
+    res.render("quoteList", { "groups": groups });
 });
 
 // new quotes

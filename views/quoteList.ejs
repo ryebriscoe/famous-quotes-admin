@@ -3,24 +3,31 @@
 
 
 
- <h1> Update/Delete Quotes </h1>
+ <h1>Update/Delete Quotes</h1>
 
-
- <% for (i=0; i < quotes.length; i++) { %>
-
-
-   <a href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
-
-
-   <a href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
-
-
-   <%=quotes[i].quote%>
-   <%=quotes[i].firstName%>
-   <%=quotes[i].lastName%> <br>
-
-
- <% } %>
+<% for (let g of groups) { %>
+  <section class="author-card">
+    <h2><%= g.name %></h2>
+    <table>
+      <thead>
+        <tr><th>Quote</th><th>Category</th><th>Likes</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% for (let q of g.quotes) { %>
+          <tr>
+            <td><%= q.quote %></td>
+            <td><%= q.category %></td>
+            <td><%= q.likes %></td>
+            <td>
+              <a href="/quote/edit?quoteId=<%= q.quoteId %>">Update</a> |
+              <a href="/quote/delete?quoteId=<%= q.quoteId %>">Delete</a>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </section>
+<% } %>
 
  <%- include('partials/footer') %>
 </body>
