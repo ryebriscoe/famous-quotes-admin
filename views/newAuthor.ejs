@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<h1>Adding a new Author</h1>
+
+
+<form method="POST" action="/author/new">
+  First Name:
+  <input type="text" name="fName" maxlength="25" required><br>
+  Last Name:
+  <input type="text" name="lName" maxlength="25" required><br>
+  Date of Birth:
+  <input type="date" name="birthDate" required><br>
+  Date of Death:
+  <input type="date" name="deathDate"><br>
+  Sex:
+  <input type="radio" name="sex" value="M" required> Male
+  <input type="radio" name="sex" value="F"> Female<br>
+  Profession:
+  <input type="text" name="profession" maxlength="50" required><br>
+  Country:
+  <input type="text" name="country" maxlength="25" required><br>
+  Portrait URL:
+  <input type="url" name="portrait" maxlength="200"><br>
+  Biography:<br>
+  <textarea name="biography" rows="5" cols="50" maxlength="500" required></textarea><br>
+  <button>Add Author</button>
+</form>
+    <% if (typeof message != "undefined") { %>
+    <h3><%= message %></h3>
+<% } %>
+
+<%- include('partials/footer') %>
+</body>
+</html>

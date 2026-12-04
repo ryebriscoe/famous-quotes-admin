@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+
+<h1>Updating Quote</h1>
+
+<form method="POST" action="/quote/edit">
+    <input type="hidden" name="quoteId" value="<%= quoteInfo[0].quoteId %>">
+
+    Quote:<br>
+    <textarea name="quote" maxlength="200" required><%= quoteInfo[0].quote %></textarea><br>
+
+    Author:
+    <select name="authorId" required>
+        <% for (let a of authors) { %>
+            <option value="<%= a.authorId %>" <%= a.authorId == quoteInfo[0].authorId ? "selected" : "" %>>
+                <%= a.firstName %> <%= a.lastName %>
+            </option>
+        <% } %>
+    </select><br>
+
+    Category:
+    <select name="category" required>
+        <% for (let c of categories) { %>
+            <option value="<%= c.category %>" <%= c.category == quoteInfo[0].category ? "selected" : "" %>>
+                <%= c.category %>
+            </option>
+        <% } %>
+    </select><br>
+
+    Likes:
+    <input type="number" name="likes" min="0" value="<%= quoteInfo[0].likes %>"><br>
+
+    <button>Update Quote</button>
+</form>
+
+<%- include('partials/footer') %>
+</body>
+</html>

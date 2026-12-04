@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<%- include('partials/nav') %>
+<h1>Adding a new Quote</h1>
+
+<form method="POST" action="/quote/new">
+    Quote:
+    <textarea name="quote" maxlength="200" required></textarea><br>
+    Author:
+    <select name="authorId" required>
+        <% for (let a of authors) { %>
+  <option value="<%= a.authorId %>"> <%= a.firstName %> <%= a.lastName %> </option>
+<% } %>
+    </select>
+    Category:
+    <select name="category" required>
+        <% for (let c of categories) { %>
+  <option value="<%= c.category %>"><%= c.category %></option>
+<% } %>
+    </select>
+    Likes:
+    <input type="number" name="likes" min="0">
+
+    <button>Add Quote</button>
+</form>
+<%- include('partials/footer') %>
+</body>
+</html>

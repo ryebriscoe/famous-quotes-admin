@@ -1,0 +1,30 @@
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #36516b;
+}
+
+nav a {
+    background: #36516b;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+nav a:hover { background: #6a93c1; }
+
+a[href*="/delete"] { color: #d9433b; font-weight: bold; }
+a[href*="/edit"]   { color: #2b6cb0; font-weight: bold; }
+
+.site-footer { text-align: center; margin-top: 40px; font-size: 0.85rem; }
+.footer-logo { height: 40px; margin-top: 8px; }
+
+
+
+
+
+
